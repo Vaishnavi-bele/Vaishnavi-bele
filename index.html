@@ -1,68 +1,167 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VAISHNAVI.EXE — Developer's Mind Arcade</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VAISHNAVI.EXE | Developer Mind Arcade</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#090713;color:#fff0ff;font:15px/1.5 ui-monospace,Consolas,monospace}
-main{max-width:1500px;margin:auto;padding:14px}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.brand{font-weight:900;letter-spacing:.12em;color:#f8d5ff}.brand small{display:block;color:#ad91c5;font-size:10px;letter-spacing:.2em}
-nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:#fceaff;text-decoration:none;background:#211333;border:1px solid #704d91;padding:8px 12px}
-nav a:hover{border-color:#ff55c8;color:#ff9fe0}
-.scene{position:relative;width:100%;overflow:hidden;border:2px solid #8e50ba;box-shadow:0 0 28px #a23eff55;background:#130d20}
-.scene img{display:block;width:100%;height:auto}
-.hotspot{position:absolute;border:1px solid transparent;background:transparent;cursor:pointer;border-radius:12px;transition:.18s}
-.hotspot:hover,.hotspot:focus-visible{border:2px solid #fff;box-shadow:0 0 14px 5px var(--glow),inset 0 0 24px #fff2;background:#fff1;outline:none}
-.hotspot:after{content:attr(data-label);position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap;background:#170d27;border:1px solid var(--glow);padding:4px 8px;color:#fff;font-size:clamp(7px,.8vw,12px);opacity:0;pointer-events:none}
+:root{--pink:#ff55c8;--cyan:#55eaff;--violet:#c18aff;--gold:#ffc66e}
+*{box-sizing:border-box}
+body{margin:0;background:#090612;color:#f8eaff;font:15px/1.5 ui-monospace,Consolas,monospace}
+main{width:min(1100px,100%);margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.brand{font-weight:900;letter-spacing:.12em;color:#ffdafa}.brand small{display:block;font-size:10px;letter-spacing:.18em;color:#b99bc9}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{padding:7px 11px;color:#ffeaff;text-decoration:none;background:#211333;border:1px solid #704d91}
+nav a:hover{border-color:var(--pink);color:var(--pink)}
+.scene{position:relative;width:100%;max-width:872px;margin:auto;overflow:hidden;border:1px solid #8e50ba;box-shadow:0 0 28px #a23eff44;background:#130d20}
+.scene img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.hotspot{position:absolute;border:1px solid transparent;background:transparent;cursor:pointer;border-radius:5px;padding:0}
+.hotspot:hover,.hotspot:focus-visible{outline:1px solid #fff;box-shadow:0 0 12px 3px var(--glow);background:#fff1}
+.hotspot:focus-visible{outline-offset:2px}
+.hotspot:after{content:attr(data-tip);position:absolute;left:50%;bottom:-28px;transform:translateX(-50%);white-space:nowrap;padding:3px 7px;background:#170d27;border:1px solid var(--glow);color:#fff;font-size:10px;opacity:0;pointer-events:none;z-index:3}
 .hotspot:hover:after,.hotspot:focus-visible:after{opacity:1}
-#road{left:73.4%;top:34.3%;width:25%;height:11.8%;--glow:#c18aff}
-#breast{left:73.4%;top:47%;width:25%;height:11.7%;--glow:#ff55c8}
-#drawing{left:73.4%;top:60%;width:25%;height:11.8%;--glow:#57eaff}
-#whisper{left:73.4%;top:73%;width:25%;height:11.7%;--glow:#ffc66e}
-#github{left:9%;top:12%;width:18%;height:34%;--glow:#ff55c8}
-#terminal{left:33%;top:15%;width:43%;height:50%;--glow:#c18aff}
-#linkedin{left:84%;top:84%;width:14%;height:12%;--glow:#57eaff}
-.hint{padding:10px 12px;background:#160e22;border:1px solid #56366d;border-top:0;color:#cbb7d8;font-size:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.hint b{color:#ffd0f5}
-footer{text-align:center;color:#8e7c9c;font-size:11px;padding:16px}
-.modal{display:none;position:fixed;inset:0;z-index:5;background:#05030bdc;align-items:center;justify-content:center;padding:16px}
-.modal.show{display:flex}.window{width:min(560px,100%);max-height:88vh;overflow:auto;background:linear-gradient(145deg,#28153a,#100b1b);border:2px solid var(--accent,#ff55c8);box-shadow:0 0 36px #a23eff66;padding:22px;position:relative}
-.close{position:absolute;right:12px;top:10px;background:#241333;border:1px solid #76508e;color:#fff;padding:5px 10px;cursor:pointer}
-.kicker{font-size:11px;letter-spacing:.2em;color:var(--accent,#ff55c8)}.window h2{margin:8px 0;font-size:22px}.window p,.window li{color:#d8c9e3;font-size:13px}.window ul{padding-left:20px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.action{padding:9px 13px;border:1px solid var(--accent,#ff55c8);background:#27143a;color:#fff;text-decoration:none;cursor:pointer;font:inherit}.action.primary{background:var(--accent,#ff55c8);color:#170d22;font-weight:bold}
-@media(max-width:650px){main{padding:6px}.brand{font-size:13px}nav a{font-size:11px;padding:6px 8px}.hint{font-size:10px}}
+/* Coordinates are percentages of the supplied 436 × 436 artwork. */
+#github{left:1%;top:7%;width:25%;height:29%;--glow:var(--pink)}
+#explore{left:44%;top:28%;width:34%;height:5.2%;--glow:var(--pink)}
+#skills{left:45%;top:33.5%;width:29%;height:4.5%;--glow:var(--cyan)}
+#game{left:45%;top:38%;width:35%;height:4.8%;--glow:var(--gold)}
+#connect{left:45%;top:42.5%;width:24%;height:4.5%;--glow:var(--cyan)}
+#about{left:45%;top:47%;width:27%;height:4.5%;--glow:var(--violet)}
+.hint{text-align:center;color:#bca9ca;font-size:12px;padding:10px}
+.hint b{color:#ffd2f4}
+footer{text-align:center;color:#927fa2;font-size:11px;padding:12px}
+.modal{display:none;position:fixed;inset:0;z-index:10;background:#05030be8;align-items:center;justify-content:center;padding:14px}
+.modal.show{display:flex}
+.window{position:relative;width:min(600px,100%);max-height:90vh;overflow:auto;padding:22px;background:linear-gradient(145deg,#29163d,#100a1b);border:2px solid var(--accent,var(--pink));box-shadow:0 0 35px #b34bdf66}
+.close{position:absolute;right:10px;top:10px;background:#211333;border:1px solid #76508e;color:white;padding:5px 9px;cursor:pointer}
+.kicker{color:var(--accent,var(--pink));font-size:11px;letter-spacing:.18em}
+.window h2{margin:7px 0 12px}.window p,.window li{color:#ddcde8;font-size:13px}
+.window ul{padding-left:19px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.action{display:inline-block;padding:9px 12px;border:1px solid var(--accent,var(--pink));background:#27143a;color:#fff;text-decoration:none;cursor:pointer;font:inherit}
+.action.primary{background:var(--accent,var(--pink));color:#160b20;font-weight:bold}
+.game-score{color:var(--gold);font-size:13px}
+.game-help{font-size:12px;color:#d8c9e3}
+.game-area{height:270px;position:relative;overflow:hidden;margin-top:12px;border:1px solid #76508e;background:linear-gradient(#10152b,#241239)}
+.basket{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);font-size:27px}
+.falling{position:absolute;top:-25px;font-size:22px}
+.controls{display:flex;gap:8px;margin-top:8px}
+.controls button{background:#27143a;color:#fff;border:1px solid #b56be0;padding:8px 15px;touch-action:none}
+@media(max-width:600px){main{padding:7px}.brand{font-size:13px}nav a{font-size:11px}.hint{font-size:10px}.window{padding:18px}}
 </style>
 </head>
-<body><main>
-<header><div class="brand">VAISHNAVI.EXE <small>THE DEVELOPER'S MIND ARCADE</small></div><nav><a href="https://github.com/Vaishnavi-bele" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/vaishnavi-bele-019316277/" target="_blank" rel="noopener">LinkedIn ↗</a></nav></header>
-<div class="scene">
-<img src="assets/arcade-room.gif" alt="Vaishnavi's pixel-art coding room and project arcade">
-<button class="hotspot" id="road" data-label="OPEN ROAD ACCIDENT SEVERITY" aria-label="Open Road Accident Severity"></button>
-<button class="hotspot" id="breast" data-label="OPEN BREASTGUARD" aria-label="Open BreastGuard"></button>
-<button class="hotspot" id="drawing" data-label="OPEN AI VIRTUAL DRAWING BOARD" aria-label="Open AI Virtual Drawing Board"></button>
-<button class="hotspot" id="whisper" data-label="OPEN DATAWHISPERER" aria-label="Open DataWhisperer"></button>
-<button class="hotspot" id="github" data-label="VISIT GITHUB" aria-label="Visit GitHub"></button>
-<button class="hotspot" id="terminal" data-label="OPEN DEVELOPER CONSOLE" aria-label="Open developer console"></button>
-<button class="hotspot" id="linkedin" data-label="CONNECT ON LINKEDIN" aria-label="Connect on LinkedIn"></button>
-</div>
-<div class="hint"><span><b>HOVER</b> over a screen to highlight it.</span><span><b>CLICK</b> a project panel to open its details and repository.</span><span>Click the central monitor for the developer console.</span></div>
-<footer>FOUR PROJECT LEVELS · PIXEL ROOM · BUILT WITH CURIOSITY · <a href="mailto:vaishnavibele693@gmail.com" style="color:#d7a6ff">SAY HELLO</a></footer>
+<body>
+<main>
+<header>
+  <div class="brand">VAISHNAVI.EXE <small>THE DEVELOPER'S MIND ARCADE</small></div>
+  <nav>
+    <a href="https://github.com/Vaishnavi-bele" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/vaishnavi-bele-019316277/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </nav>
+</header>
+<section class="scene" aria-label="Animated pixel-art developer room with interactive menu">
+  <img src="assets/vaishnavi-arcade.gif" alt="Animated pixel art of Vaishnavi coding in a neon purple room with a sleeping cat and arcade menu">
+  <button class="hotspot" id="github" data-tip="OPEN GITHUB PROFILE" aria-label="Open GitHub profile"></button>
+  <button class="hotspot" id="explore" data-tip="EXPLORE PROJECTS" aria-label="Explore projects"></button>
+  <button class="hotspot" id="skills" data-tip="VIEW SKILLS" aria-label="View skills"></button>
+  <button class="hotspot" id="game" data-tip="PLAY CONTRIBUTION GAME" aria-label="Play contribution mini game"></button>
+  <button class="hotspot" id="connect" data-tip="CONNECT" aria-label="Connect with Vaishnavi"></button>
+  <button class="hotspot" id="about" data-tip="ABOUT ME" aria-label="About Vaishnavi"></button>
+</section>
+<div class="hint"><b>CLICK</b> the glowing menu options on the main monitor to explore projects, skills, play the contribution game or connect.</div>
+<footer>BUILD · LEARN · RESEARCH · CONTRIBUTE &nbsp; | &nbsp; <a href="mailto:vaishnavibele693@gmail.com" style="color:#d7a6ff">SAY HELLO</a></footer>
 </main>
-<div class="modal" id="modal"><section class="window" id="window"><button class="close" id="close">ESC ✕</button><div id="content"></div></section></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Arcade details">
+  <section class="window" id="window">
+    <button class="close" id="close" aria-label="Close dialog">ESC ✕</button>
+    <div id="content"></div>
+  </section>
+</div>
+
 <script>
-const projects={
-road:{color:'#c18aff',kicker:'LEVEL 01 · DATA ANALYSIS',title:'Road Accident Severity',desc:'Finding patterns, trends and insights hidden in road accident data.',points:['Data cleaning and preprocessing','Exploratory data analysis and visualisation','Investigating factors associated with accident severity'],stack:'Python · Pandas · NumPy · Matplotlib',url:'https://github.com/Vaishnavi-bele/Road-accident-severity'},
-breast:{color:'#ff55c8',kicker:'LEVEL 02 · MACHINE LEARNING',title:'BreastGuard',desc:'A machine learning project exploring breast tumor classification.',points:['Dataset exploration and preprocessing','Classification model experiments','Learning how models distinguish patterns in data'],stack:'Python · Pandas · Scikit-learn',url:'https://github.com/Vaishnavi-bele/BreastGuard'},
-drawing:{color:'#57eaff',kicker:'LEVEL 03 · COMPUTER VISION',title:'AI Virtual Drawing Board',desc:'Turning visual input and gestures into an interactive drawing experience.',points:['Computer vision based interaction','Gesture-driven drawing concept','Visual input translated into digital actions'],stack:'Python · Computer Vision',url:'https://github.com/Vaishnavi-bele/AI-virtual-Drawing-Board'},
-whisper:{color:'#ffc66e',kicker:'LEVEL 04 · PYTHON LAB',title:'DataWhisperer',desc:'A Python project for experimenting, exploring and turning ideas into practical work.',points:['Python-first project exploration','Building practical coding experiments','Learning by making and iterating'],stack:'Python',url:'https://github.com/Vaishnavi-bele/DataWhisperer'}
-};
-const modal=document.getElementById('modal'),content=document.getElementById('content'),win=document.getElementById('window');
-function show(p){win.style.setProperty('--accent',p.color);content.innerHTML=`<div class="kicker">${p.kicker}</div><h2>${p.title}</h2><p>${p.desc}</p><ul>${p.points.map(v=>`<li>${v}</li>`).join('')}</ul><p><b>TOOLS:</b> ${p.stack}</p><div class="actions"><a class="action primary" href="${p.url}" target="_blank" rel="noopener">OPEN GITHUB REPOSITORY ↗</a><button class="action" onclick="closeDialog()">BACK TO ROOM</button></div>`;modal.classList.add('show')}
-window.closeDialog=()=>modal.classList.remove('show');
-Object.entries(projects).forEach(([id,p])=>document.getElementById(id).onclick=()=>show(p));
+const modal=document.getElementById('modal');
+const content=document.getElementById('content');
+const win=document.getElementById('window');
+let gameTimer=null, gameKeyDown=null, gameKeyUp=null, held={};
+
+const projects=[
+ {name:'Road Accident Severity',area:'DATA ANALYSIS',color:'#c18aff',desc:'Exploring road accident data to uncover patterns, trends and factors associated with accident severity.',stack:'Python · Pandas · NumPy · Matplotlib',url:'https://github.com/Vaishnavi-bele/Road-accident-severity'},
+ {name:'BreastGuard',area:'MACHINE LEARNING',color:'#ff55c8',desc:'A machine learning project focused on exploring data and building classification models.',stack:'Python · Pandas · Scikit-learn',url:'https://github.com/Vaishnavi-bele/BreastGuard'},
+ {name:'AI Virtual Drawing Board',area:'COMPUTER VISION',color:'#55eaff',desc:'An interactive computer-vision project that turns visual input and gestures into a digital drawing experience.',stack:'Python · OpenCV · Computer Vision',url:'https://github.com/Vaishnavi-bele/AI-virtual-Drawing-Board'},
+ {name:'DataWhisperer',area:'PYTHON PROJECTS',color:'#ffc66e',desc:'A Python project space for data exploration, experiments and turning ideas into practical code.',stack:'Python',url:'https://github.com/Vaishnavi-bele/DataWhisperer'}
+];
+
+function show(title,kicker,body,color='#ff55c8'){
+ stopGame();win.style.setProperty('--accent',color);
+ content.innerHTML=`<div class="kicker">${kicker}</div><h2>${title}</h2>${body}`;
+ modal.classList.add('show');
+}
+function closeModal(){stopGame();modal.classList.remove('show')}
+function showProjects(){
+ const rows=projects.map((p,i)=>`<li><b>${p.name}</b> — ${p.area}<br>${p.desc}<br><small>${p.stack}</small><br><a class="action" href="${p.url}" target="_blank" rel="noopener">OPEN REPOSITORY ↗</a></li>`).join('<br>');
+ show('Project Worlds','FOUR PROJECTS · FOUR LEARNING PATHS',`<ol>${rows}</ol><div class="actions"><button class="action" onclick="closeModal()">BACK TO ROOM</button></div>`);
+}
+function showSkills(){
+ show('Skills & Tools','CURRENT TOOLKIT',`<ul><li><b>Programming:</b> Python</li><li><b>Data:</b> NumPy, Pandas, data cleaning and visualisation</li><li><b>Machine Learning:</b> classification, model evaluation, scikit-learn</li><li><b>Computer Vision:</b> OpenCV and image-based interaction</li><li><b>Tools:</b> Jupyter Notebook, Git and GitHub</li></ul><p>Always learning, experimenting and improving through projects.</p>`);
+}
+function showConnect(){
+ show('Let's Connect','OPEN NETWORK',`<p>Have an idea, opportunity or project to discuss? Find me here.</p><div class="actions"><a class="action primary" href="https://www.linkedin.com/in/vaishnavi-bele-019316277/" target="_blank" rel="noopener">LINKEDIN ↗</a><a class="action" href="https://github.com/Vaishnavi-bele" target="_blank" rel="noopener">GITHUB ↗</a><a class="action" href="mailto:vaishnavibele693@gmail.com">EMAIL ↗</a></div>`);
+}
+function showAbout(){
+ show('Hi, I am Vaishnavi!','PLAYER PROFILE',`<p>An enthusiastic learner exploring data analysis, machine learning and computer vision by building practical projects.</p><p><b>My mission:</b> Build · Learn · Research · Contribute.</p><div class="actions"><a class="action primary" href="https://www.linkedin.com/in/vaishnavi-bele-019316277/" target="_blank" rel="noopener">CONNECT ↗</a><button class="action" onclick="closeModal()">BACK TO ROOM</button></div>`);
+}
+function stopGame(){
+ if(gameTimer){clearInterval(gameTimer);gameTimer=null}
+ if(gameKeyDown)document.removeEventListener('keydown',gameKeyDown);
+ if(gameKeyUp)document.removeEventListener('keyup',gameKeyUp);
+ gameKeyDown=gameKeyUp=null;held={};
+}
+function startGame(){
+ stopGame();
+ show('Contribution Catcher','SIDE QUEST · ARCADE GAME',`
+ <p class="game-help">Catch contribution stars ✦ to score points. Avoid bugs ☠ or lose a life. Use ← → or A/D. On mobile, hold the on-screen buttons.</p>
+ <div class="game-score">SCORE: <span id="score">0</span> &nbsp; · &nbsp; LIVES: <span id="lives">3</span></div>
+ <div class="game-area" id="gameArea"><div class="basket" id="basket">🧺</div></div>
+ <div class="controls"><button id="left">◀ LEFT</button><button id="right">RIGHT ▶</button></div>
+ <div class="actions"><button class="action" id="restart">RESTART</button><button class="action" id="back">BACK TO ROOM</button></div>`, '#ffc66e');
+ let score=0,lives=3,x=50,tick=0,items=[],ended=false;
+ const area=document.getElementById('gameArea'),basket=document.getElementById('basket');
+ const update=()=>basket.style.left=x+'%';
+ gameKeyDown=e=>{if(['ArrowLeft','ArrowRight','a','A','d','D'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')held.left=true;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')held.right=true};
+ gameKeyUp=e=>{if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')held.left=false;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')held.right=false};
+ document.addEventListener('keydown',gameKeyDown);document.addEventListener('keyup',gameKeyUp);
+ function bindHold(id,dir){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();held[dir]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>held[dir]=false))}
+ bindHold('left','left');bindHold('right','right');
+ document.getElementById('restart').onclick=startGame;
+ document.getElementById('back').onclick=()=>{stopGame();closeModal()};
+ gameTimer=setInterval(()=>{
+   if(!document.getElementById('gameArea')){stopGame();return}
+   if(ended)return;
+   if(held.left)x=Math.max(5,x-2.6);if(held.right)x=Math.min(95,x+2.6);update();tick++;
+   if(tick%15===0){const el=document.createElement('span');const kind=Math.random()<.76?'star':'bug';el.className='falling';el.textContent=kind==='star'?'✦':'☠';el.style.left=(4+Math.random()*90)+'%';area.appendChild(el);items.push({el,y:-24,kind})}
+   for(let i=items.length-1;i>=0;i--){
+     const it=items[i];it.y+=2.5;it.el.style.top=it.y+'px';
+     const ix=parseFloat(it.el.style.left);
+     if(it.y>205&&it.y<245&&Math.abs(ix-x)<10){
+       if(it.kind==='star')score+=10;else lives--;
+       it.el.remove();items.splice(i,1);
+       document.getElementById('score').textContent=score;
+       document.getElementById('lives').textContent=lives;
+     }else if(it.y>275){it.el.remove();items.splice(i,1)}
+   }
+   if(lives<=0){ended=true;area.innerHTML=`<div style="text-align:center;padding-top:95px;color:#ff9fc6;font-weight:bold">GAME OVER<br>FINAL SCORE: ${score}</div>`}
+ },70);
+}
 document.getElementById('github').onclick=()=>window.open('https://github.com/Vaishnavi-bele','_blank','noopener');
-document.getElementById('linkedin').onclick=()=>window.open('https://www.linkedin.com/in/vaishnavi-bele-019316277/','_blank','noopener');
-document.getElementById('terminal').onclick=()=>{win.style.setProperty('--accent','#c18aff');content.innerHTML=`<div class="kicker">~/vaishnavi.exe</div><h2>Developer Console</h2><p><b>whoami</b></p><p>Vaishnavi Bele · AI & Data Science · Python · Data Analysis · Machine Learning · Computer Vision</p><p><b>current_mission</b></p><p>Build · Learn · Research · Contribute</p><div class="actions"><a class="action primary" href="https://www.linkedin.com/in/vaishnavi-bele-019316277/" target="_blank" rel="noopener">CONNECT ON LINKEDIN ↗</a><button class="action" onclick="closeDialog()">CLOSE TERMINAL</button></div>`;modal.classList.add('show')};
-document.getElementById('close').onclick=closeDialog;modal.onclick=e=>{if(e.target===modal)closeDialog()};document.onkeydown=e=>{if(e.key==='Escape')closeDialog()};
-</script></body></html>
+document.getElementById('explore').onclick=showProjects;
+document.getElementById('skills').onclick=showSkills;
+document.getElementById('game').onclick=startGame;
+document.getElementById('connect').onclick=showConnect;
+document.getElementById('about').onclick=showAbout;
+document.getElementById('close').onclick=closeModal;
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
