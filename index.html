@@ -1,200 +1,68 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VAISHNAVI.EXE — Developer's Mind Arcade</title>
-<meta name="description" content="Explore Vaishnavi Bele's projects in a playable 2D pixel-art developer arcade.">
 <style>
-:root{--bg:#100e19;--panel:#211b2d;--panel2:#2c2340;--ink:#fff1df;--muted:#c8b8c8;--gold:#ffd18b;--pink:#ff9fc6;--cyan:#8ee7e7;--purple:#c9a3ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#38264a,#100e19 65%);color:var(--ink);font:15px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;min-height:100vh}
-button,a{font:inherit}a{color:var(--gold)}.shell{max-width:1180px;margin:auto;padding:22px 18px 40px}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;display:grid;place-items:center;background:#362644;border:2px solid var(--purple);box-shadow:4px 4px 0 #0a0810;font-size:23px}
-h1{font-size:clamp(20px,3vw,30px);margin:0;letter-spacing:.04em}.tag{color:var(--muted);font-size:12px}.toplinks{display:flex;gap:8px;flex-wrap:wrap}
-.toplinks a,.toplinks button,.controlbtn{border:1px solid #665279;background:#211b2d;color:var(--ink);text-decoration:none;padding:8px 12px;cursor:pointer}
-.toplinks a:hover,.toplinks button:hover,.controlbtn:hover{border-color:var(--gold);color:var(--gold)}
-.hud{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.stat{background:#211b2d;border:1px solid #51405f;padding:8px 12px;color:var(--muted);font-size:12px}.stat b{color:var(--gold);font-size:14px}
-.gameframe{border:2px solid #705987;background:#181321;box-shadow:0 18px 55px #0008;padding:8px;position:relative}
-canvas{width:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges;background:#211b2c;touch-action:none}
-#toast{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:#1c1728eF;border:1px solid var(--gold);padding:8px 14px;color:var(--gold);font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
-#toast.show{opacity:1}
-.below{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:12px}.panel{border:1px solid #51405f;background:#1d1828;padding:14px}.panel h2{font-size:14px;color:var(--gold);margin:0 0 8px}.panel p{margin:0;color:var(--muted);font-size:12px}
-.keys{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}.key{border:1px solid #69547b;background:#30253c;padding:3px 8px;color:#fff}
-.mobile-controls{display:none;gap:8px;justify-content:center;margin-top:12px}.mobile-controls button{width:52px;height:44px;border:1px solid #69547b;background:#30253c;color:#fff;font-size:20px}
-footer{text-align:center;color:#95889c;font-size:11px;margin-top:20px}
-.overlay{position:fixed;inset:0;background:#090711d9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.overlay.show{display:flex}
-.dialog{width:min(560px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#30243d,#191522);border:2px solid var(--accent,var(--purple));box-shadow:0 20px 80px #000b;padding:24px;position:relative}
-.dialog .eyebrow{font-size:11px;color:var(--accent,var(--gold));letter-spacing:.15em}.dialog h2{font-size:22px;margin:8px 0}.dialog p,.dialog li{color:#d4c7d8;font-size:13px}.dialog ul{padding-left:20px}.dialog .close{position:absolute;right:12px;top:10px;background:transparent;color:#fff;border:1px solid #69547b;padding:5px 10px;cursor:pointer}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.action{display:inline-block;text-decoration:none;border:1px solid var(--accent,var(--gold));background:#30243d;color:#fff;padding:9px 13px;cursor:pointer}.action.primary{background:var(--accent,var(--gold));color:#1b1422;font-weight:bold}
-.game-mini{display:grid;gap:10px}.mini-stats{display:flex;gap:14px;color:var(--gold);font-size:13px}
-@media(max-width:700px){.below{grid-template-columns:1fr}.mobile-controls{display:flex}.shell{padding:14px 10px}.gameframe{padding:4px}.tag{max-width:220px}}
+*{box-sizing:border-box}body{margin:0;background:#090713;color:#fff0ff;font:15px/1.5 ui-monospace,Consolas,monospace}
+main{max-width:1500px;margin:auto;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.brand{font-weight:900;letter-spacing:.12em;color:#f8d5ff}.brand small{display:block;color:#ad91c5;font-size:10px;letter-spacing:.2em}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:#fceaff;text-decoration:none;background:#211333;border:1px solid #704d91;padding:8px 12px}
+nav a:hover{border-color:#ff55c8;color:#ff9fe0}
+.scene{position:relative;width:100%;overflow:hidden;border:2px solid #8e50ba;box-shadow:0 0 28px #a23eff55;background:#130d20}
+.scene img{display:block;width:100%;height:auto}
+.hotspot{position:absolute;border:1px solid transparent;background:transparent;cursor:pointer;border-radius:12px;transition:.18s}
+.hotspot:hover,.hotspot:focus-visible{border:2px solid #fff;box-shadow:0 0 14px 5px var(--glow),inset 0 0 24px #fff2;background:#fff1;outline:none}
+.hotspot:after{content:attr(data-label);position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap;background:#170d27;border:1px solid var(--glow);padding:4px 8px;color:#fff;font-size:clamp(7px,.8vw,12px);opacity:0;pointer-events:none}
+.hotspot:hover:after,.hotspot:focus-visible:after{opacity:1}
+#road{left:73.4%;top:34.3%;width:25%;height:11.8%;--glow:#c18aff}
+#breast{left:73.4%;top:47%;width:25%;height:11.7%;--glow:#ff55c8}
+#drawing{left:73.4%;top:60%;width:25%;height:11.8%;--glow:#57eaff}
+#whisper{left:73.4%;top:73%;width:25%;height:11.7%;--glow:#ffc66e}
+#github{left:9%;top:12%;width:18%;height:34%;--glow:#ff55c8}
+#terminal{left:33%;top:15%;width:43%;height:50%;--glow:#c18aff}
+#linkedin{left:84%;top:84%;width:14%;height:12%;--glow:#57eaff}
+.hint{padding:10px 12px;background:#160e22;border:1px solid #56366d;border-top:0;color:#cbb7d8;font-size:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hint b{color:#ffd0f5}
+footer{text-align:center;color:#8e7c9c;font-size:11px;padding:16px}
+.modal{display:none;position:fixed;inset:0;z-index:5;background:#05030bdc;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}.window{width:min(560px,100%);max-height:88vh;overflow:auto;background:linear-gradient(145deg,#28153a,#100b1b);border:2px solid var(--accent,#ff55c8);box-shadow:0 0 36px #a23eff66;padding:22px;position:relative}
+.close{position:absolute;right:12px;top:10px;background:#241333;border:1px solid #76508e;color:#fff;padding:5px 10px;cursor:pointer}
+.kicker{font-size:11px;letter-spacing:.2em;color:var(--accent,#ff55c8)}.window h2{margin:8px 0;font-size:22px}.window p,.window li{color:#d8c9e3;font-size:13px}.window ul{padding-left:20px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.action{padding:9px 13px;border:1px solid var(--accent,#ff55c8);background:#27143a;color:#fff;text-decoration:none;cursor:pointer;font:inherit}.action.primary{background:var(--accent,#ff55c8);color:#170d22;font-weight:bold}
+@media(max-width:650px){main{padding:6px}.brand{font-size:13px}nav a{font-size:11px;padding:6px 8px}.hint{font-size:10px}}
 </style>
 </head>
-<body>
-<div class="shell">
-<header>
- <div class="brand"><div class="logo">V.</div><div><h1>VAISHNAVI.EXE</h1><div class="tag">THE DEVELOPER'S MIND ARCADE · PRESS START TO EXPLORE</div></div></div>
- <nav class="toplinks">
-  <a href="https://github.com/Vaishnavi-bele" target="_blank" rel="noopener">GitHub ↗</a>
-  <a href="https://www.linkedin.com/in/vaishnavi-bele-019316277/" target="_blank" rel="noopener">LinkedIn ↗</a>
-  <button id="achievementsBtn">🏆 Achievements</button>
- </nav>
-</header>
-<div class="hud">
- <div class="stat">PLAYER <b>VAISHNAVI</b></div>
- <div class="stat">COINS <b id="coins">00</b> / 08</div>
- <div class="stat">PROJECTS DISCOVERED <b id="found">0</b> / 4</div>
- <div class="stat">STATUS <b id="status">EXPLORING</b></div>
+<body><main>
+<header><div class="brand">VAISHNAVI.EXE <small>THE DEVELOPER'S MIND ARCADE</small></div><nav><a href="https://github.com/Vaishnavi-bele" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/vaishnavi-bele-019316277/" target="_blank" rel="noopener">LinkedIn ↗</a></nav></header>
+<div class="scene">
+<img src="assets/arcade-room.webp" alt="Vaishnavi's pixel-art coding room and project arcade">
+<button class="hotspot" id="road" data-label="OPEN ROAD ACCIDENT SEVERITY" aria-label="Open Road Accident Severity"></button>
+<button class="hotspot" id="breast" data-label="OPEN BREASTGUARD" aria-label="Open BreastGuard"></button>
+<button class="hotspot" id="drawing" data-label="OPEN AI VIRTUAL DRAWING BOARD" aria-label="Open AI Virtual Drawing Board"></button>
+<button class="hotspot" id="whisper" data-label="OPEN DATAWHISPERER" aria-label="Open DataWhisperer"></button>
+<button class="hotspot" id="github" data-label="VISIT GITHUB" aria-label="Visit GitHub"></button>
+<button class="hotspot" id="terminal" data-label="OPEN DEVELOPER CONSOLE" aria-label="Open developer console"></button>
+<button class="hotspot" id="linkedin" data-label="CONNECT ON LINKEDIN" aria-label="Connect on LinkedIn"></button>
 </div>
-<div class="gameframe">
- <canvas id="world" width="960" height="600" aria-label="Playable pixel art coding studio"></canvas>
- <div id="toast">Press E to interact</div>
-</div>
-<div class="mobile-controls" aria-label="Touch movement controls">
- <button data-move="up">▲</button><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button><button id="touchInteract">E</button>
-</div>
-<div class="below">
- <section class="panel"><h2>MISSION BRIEFING</h2><p>Explore the studio, visit the four glowing project stations and collect the little idea-orbs. Walk up to a station and press <b>E</b>. Every project you discover unlocks an achievement.</p><div class="keys"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="key">↑</span><span class="key">↓</span><span class="key">←</span><span class="key">→</span><span>Move</span><span class="key">E</span><span>Interact</span><span class="key">ESC</span><span>Close</span></div></section>
- <section class="panel"><h2>ARCADE SIDE QUEST</h2><p>Take a quick break from exploring. Play Code Catcher: collect the glowing code gems and avoid the bugs.</p><div class="actions"><button class="action primary" id="playMini">▶ PLAY CODE CATCHER</button></div></section>
-</div>
-<footer>BUILT WITH CURIOSITY · VAISHNAVI BELE · <a href="mailto:vaishnavibele693@gmail.com">SAY HELLO</a></footer>
-</div>
-
-<div class="overlay" id="modal"><div class="dialog" id="dialog"><button class="close" id="closeModal">ESC ✕</button><div id="dialogContent"></div></div></div>
-
+<div class="hint"><span><b>HOVER</b> over a screen to highlight it.</span><span><b>CLICK</b> a project panel to open its details and repository.</span><span>Click the central monitor for the developer console.</span></div>
+<footer>FOUR PROJECT LEVELS · PIXEL ROOM · BUILT WITH CURIOSITY · <a href="mailto:vaishnavibele693@gmail.com" style="color:#d7a6ff">SAY HELLO</a></footer>
+</main>
+<div class="modal" id="modal"><section class="window" id="window"><button class="close" id="close">ESC ✕</button><div id="content"></div></section></div>
 <script>
-(() => {
-const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');
-ctx.imageSmoothingEnabled=false;
-const W=canvas.width,H=canvas.height,T=40;
-const colors={floor:'#30283a',floor2:'#342c40',wall:'#211b2b',wallTop:'#4a3b54',wood:'#78513f',wood2:'#9b6b4c',gold:'#ffd18b',pink:'#ff9fc6',cyan:'#8ee7e7',purple:'#c9a3ff'};
-const projects=[
-{id:'data',x:190,y:185,color:colors.purple,icon:'▥',title:'ROAD ACCIDENT SEVERITY',category:'LEVEL 01 · DATA ANALYSIS',description:'Finding patterns, trends and insights hidden in road accident data.',details:['Data cleaning and preprocessing','Exploratory data analysis and visualisation','Investigating factors associated with accident severity'],stack:'Python · Pandas · NumPy · Matplotlib',url:'https://github.com/Vaishnavi-bele/Road-accident-severity'},
-{id:'ml',x:770,y:185,color:colors.pink,icon:'◉',title:'BREASTGUARD',category:'LEVEL 02 · MACHINE LEARNING',description:'A machine learning project exploring breast tumor classification.',details:['Dataset exploration and preprocessing','Classification model experiments','Learning how models distinguish patterns in data'],stack:'Python · Pandas · Scikit-learn',url:'https://github.com/Vaishnavi-bele/BreastGuard'},
-{id:'vision',x:190,y:420,color:colors.cyan,icon:'⌗',title:'AI VIRTUAL DRAWING BOARD',category:'LEVEL 03 · COMPUTER VISION',description:'Turning visual input and gestures into an interactive drawing experience.',details:['Computer vision based interaction','Gesture-driven drawing concept','Visual input translated into digital actions'],stack:'Python · Computer Vision',url:'https://github.com/Vaishnavi-bele/AI-virtual-Drawing-Board'},
-{id:'python',x:770,y:420,color:colors.gold,icon:'{ }',title:'DATAWHISPERER',category:'LEVEL 04 · PYTHON LAB',description:'A Python project for experimenting, exploring and turning ideas into practical work.',details:['Python-first project exploration','Building practical coding experiments','Learning by making and iterating'],stack:'Python',url:'https://github.com/Vaishnavi-bele/DataWhisperer'}
-];
-const player={x:480,y:520,w:24,h:30,dir:'down',frame:0,moving:false};
-const keys={};let coins=0,found=new Set(),near=null,toastTimer=0,mini=null;
-const orbs=[{x:480,y:325,taken:false},{x:460,y:275,taken:false},{x:500,y:275,taken:false},{x:480,y:235,taken:false},{x:110,y:300,taken:false},{x:850,y:300,taken:false},{x:110,y:520,taken:false},{x:850,y:520,taken:false}];
-const $=id=>document.getElementById(id);
-function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
-function text(s,x,y,size=12,color='#fff'){ctx.font=`${size}px monospace`;ctx.fillStyle=color;ctx.fillText(s,x,y)}
-function panel(x,y,w,h,fill,stroke){rect(x+4,y+5,w,h,'#100d16');rect(x,y,w,h,fill);rect(x,y,w,3,stroke);rect(x,y+h-3,w,3,stroke);rect(x,y,3,h,stroke);rect(x+w-3,y,3,h,stroke)}
-function drawRoom(){
- rect(0,0,W,H,colors.floor);
- for(let y=0;y<H;y+=T)for(let x=0;x<W;x+=T)rect(x,y,T-1,T-1,((x/T+y/T)%2)?colors.floor:colors.floor2);
- // perimeter walls
- rect(0,0,W,36,colors.wall);rect(0,0,W,6,colors.wallTop);rect(0,0,12,H,colors.wall);rect(W-12,0,12,H,colors.wall);rect(0,H-12,W,12,colors.wall);
- // rugs and central path
- rect(370,230,220,260,'#45344b');rect(378,238,204,244,'#51405a');rect(390,250,180,220,'#403249');
- for(let x=405;x<570;x+=30)for(let y=265;y<455;y+=30)rect(x,y,2,2,'#8d7196');
- // windows
- panel(390,45,180,85,'#172637','#657b91');rect(398,53,164,69,'#243c50');rect(478,53,3,69,'#8095a4');rect(398,86,164,3,'#8095a4');rect(415,66,20,3,'#e4b98c');rect(525,65,18,3,'#e4b98c');
- // shelves
- panel(25,45,125,105,'#573d3c','#a77b58');for(let i=0;i<5;i++){rect(37+i*21,60,14,28,['#c98d6d','#a4a2c5','#d9b477','#87a9a2','#c17b91'][i]);rect(34,94,105,4,'#a77b58')}
- panel(810,45,125,105,'#573d3c','#a77b58');for(let i=0;i<5;i++){rect(822+i*21,60,14,28,['#87a9a2','#d9b477','#c17b91','#c98d6d','#a4a2c5'][i]);rect(819,94,105,4,'#a77b58')}
- // desk stations
- projects.forEach(p=>drawStation(p));
- // plant corners
- drawPlant(48,510);drawPlant(900,510);
- // main desk
- panel(350,485,260,72,'#65443c','#bd8a5f');rect(365,495,230,8,'#986747');
- // keyboard and mug
- rect(430,516,90,18,'#282c3b');for(let i=0;i<8;i++)rect(435+i*10,520,5,3,'#a7a0ba');
- rect(550,508,20,25,'#e7c6a3');rect(568,514,9,5,'#e7c6a3');
- text('VAISHNAVI\\'S WORKSPACE',390,578,11,'#d8b9a8');
-}
-function drawStation(p){
- const x=p.x-68,y=p.y-50;
- panel(x,y,136,100,'#392d43',p.color);
- // monitor
- rect(x+25,y+12,86,52,'#101522');rect(x+29,y+16,78,43,'#203047');rect(x+35,y+24,38,3,p.color);rect(x+35,y+32,58,3,'#a7a1b8');rect(x+35,y+40,47,3,'#a7a1b8');
- rect(x+62,y+64,12,9,'#92715d');rect(x+47,y+73,42,4,'#b98d6a');
- text(p.icon,x+56,y+51,16,p.color);
- rect(x+15,y+84,106,5,'#ad7c58');
- // station glow / marker
- ctx.globalAlpha=.16;rect(x-5,y-5,146,110,p.color);ctx.globalAlpha=1;
- text(p.id.toUpperCase(),x+35,y+98,9,'#f1dfd3');
-}
-function drawPlant(x,y){rect(x+10,y+24,24,26,'#a76e52');rect(x+7,y+20,30,5,'#d09a69');for(let i=0;i<5;i++){let dx=[0,12,24,7,20][i],dy=[8,-2,6,-13,-12][i];rect(x+15+dx,y+dy,7,15,['#6fa17c','#7fb18a','#57886b','#86b58a','#699b77'][i]);}}
-function drawOrb(o){if(o.taken)return;ctx.fillStyle='#ffe7a3';ctx.fillRect(o.x-4,o.y-4,8,8);ctx.fillStyle='#fff8d8';ctx.fillRect(o.x-2,o.y-2,4,4);ctx.globalAlpha=.25;ctx.fillStyle='#ffd18b';ctx.fillRect(o.x-8,o.y-8,16,16);ctx.globalAlpha=1;}
-function drawPlayer(){
- const x=Math.round(player.x),y=Math.round(player.y);
- // shadow
- rect(x-5,y+27,34,6,'#17111c');
- // long hair silhouette
- rect(x+3,y-7,19,12,'#201522');rect(x-1,y+1,7,24,'#211521');rect(x+22,y+1,7,24,'#211521');rect(x+1,y+18,5,12,'#39202b');rect(x+23,y+18,5,12,'#39202b');
- // body hoodie
- rect(x+3,y+15,20,14,'#8d557e');rect(x+1,y+19,5,10,'#b56c91');rect(x+20,y+19,5,10,'#b56c91');
- // face
- rect(x+5,y-3,16,19,'#e9b28e');rect(x+3,y+1,3,10,'#d9977e');rect(x+21,y+1,3,10,'#d9977e');
- // hair fringe and side locks
- rect(x+4,y-6,18,6,'#241722');rect(x+2,y-2,5,8,'#2d1b29');rect(x+19,y-2,5,8,'#2d1b29');rect(x+8,y-5,4,3,'#6b3d39');
- // glasses
- rect(x+6,y+4,6,4,'#3a2a3a');rect(x+15,y+4,6,4,'#3a2a3a');rect(x+12,y+5,3,1,'#3a2a3a');rect(x+8,y+5,2,2,'#b7d6df');rect(x+17,y+5,2,2,'#b7d6df');
- // feet animation
- const step=player.moving&&Math.floor(performance.now()/140)%2;
- rect(x+5+(step?2:0),y+28,7,3,'#e9c2a2');rect(x+15-(step?2:0),y+28,7,3,'#e9c2a2');
-}
-function update(){
- const speed=2.5;let dx=0,dy=0;
- if(keys.ArrowLeft||keys.a||keys.A||keys.left)dx=-1;
- if(keys.ArrowRight||keys.d||keys.D||keys.right)dx=1;
- if(keys.ArrowUp||keys.w||keys.W||keys.up)dy=-1;
- if(keys.ArrowDown||keys.s||keys.S||keys.down)dy=1;
- if(dx&&dy){dx*=.707;dy*=.707}
- player.moving=!!(dx||dy);player.x=Math.max(22,Math.min(W-48,player.x+dx*speed));player.y=Math.max(170,Math.min(H-52,player.y+dy*speed));
- if(dx<0)player.dir='left';if(dx>0)player.dir='right';if(dy<0)player.dir='up';if(dy>0)player.dir='down';
- near=null;let best=999;
- projects.forEach(p=>{let d=Math.hypot(player.x+12-p.x,player.y+12-p.y);if(d<92&&d<best){best=d;near=p}});
- orbs.forEach(o=>{if(!o.taken&&Math.hypot(player.x+12-o.x,player.y+12-o.y)<22){o.taken=true;coins++;$('coins').textContent=String(coins).padStart(2,'0');showToast('✨ IDEA ORB COLLECTED +1');}});
- $('status').textContent=near?'INTERACT [E]':'EXPLORING';
-}
-function render(){
- drawRoom();orbs.forEach(drawOrb);
- if(near){ctx.strokeStyle=near.color;ctx.lineWidth=2;ctx.strokeRect(near.x-74,near.y-56,148,112);ctx.fillStyle='#16111e';ctx.fillRect(near.x-62,near.y+58,124,23);text('PRESS E TO OPEN',near.x-53,near.y+74,10,near.color)}
- drawPlayer();
- if(mini){drawMini();}
-}
-function loop(){if(!modal.classList.contains('show')&&!mini?.paused)update();render();requestAnimationFrame(loop)}
-const modal=$('modal');
-function openProject(p){
- found.add(p.id);$('found').textContent=found.size;
- const d=$('dialogContent');d.innerHTML=`<div class="eyebrow" style="--accent:${p.color};color:${p.color}">${p.category}</div><h2>${p.title}</h2><p>${p.description}</p><ul>${p.details.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>TOOLS:</b> ${p.stack}</p><div class="actions"><a class="action primary" href="${p.url}" target="_blank" rel="noopener">OPEN PROJECT REPOSITORY ↗</a><button class="action" id="backToRoom">BACK TO ARCADE</button></div>`;
- $('backToRoom').onclick=closeModal;modal.classList.add('show');
- showToast('🏆 PROJECT DISCOVERED: '+p.id.toUpperCase());
-}
-function showAchievements(){
- const names=[['Explorer','Collect your first idea orb',coins>0],['Curious Mind','Discover one project',found.size>0],['Portfolio Pro','Discover all four projects',found.size===4],['Code Collector','Collect all eight idea orbs',coins===8]];
- $('dialogContent').innerHTML=`<div class="eyebrow">PLAYER TROPHIES</div><h2>🏆 Achievement Room</h2>${names.map(([n,d,ok])=>`<p style="padding:10px;border:1px solid ${ok?'#d6b16e':'#594b60'};color:${ok?'#ffdc9d':'#8f8495'}"> ${ok?'🏅':'🔒'} <b>${n}</b><br><small>${d}</small></p>`).join('')}<div class="actions"><button class="action primary" id="backToRoom">BACK TO ARCADE</button></div>`;
- $('backToRoom').onclick=closeModal;modal.classList.add('show');
-}
-function closeModal(){modal.classList.remove('show');if(mini)mini.paused=false}
-function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1500)}
-function interact(){if(modal.classList.contains('show'))return;if(mini){mini.paused=!mini.paused;return}if(near)openProject(near);else showToast('Walk closer to a glowing project station!')}
-document.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key.toLowerCase()==='e')interact();if(e.key==='Escape'){if(modal.classList.contains('show'))closeModal();else if(mini)mini=null}});
-document.addEventListener('keyup',e=>keys[e.key]=false);
-$('closeModal').onclick=closeModal;modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
-$('achievementsBtn').onclick=showAchievements;$('touchInteract').onclick=interact;
-document.querySelectorAll('[data-move]').forEach(b=>{const k=b.dataset.move;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
-function drawMini(){
- const m=mini;if(!m)return;
- ctx.fillStyle='#0e0c16dd';ctx.fillRect(0,0,W,H);
- ctx.fillStyle='#fff0dc';ctx.font='bold 26px monospace';ctx.fillText('CODE CATCHER',360,90);
- ctx.font='14px monospace';ctx.fillStyle='#d8c5d6';ctx.fillText('Move with ← → or A / D · Catch ✦ · Avoid bugs',250,122);
- ctx.fillStyle='#ffd18b';ctx.fillText('SCORE '+m.score+'     LIVES '+m.lives,375,155);
- // lane
- ctx.fillStyle='#29213a';ctx.fillRect(250,180,460,330);ctx.strokeStyle='#705987';ctx.strokeRect(250,180,460,330);
- if(!m.paused){if(keys.ArrowLeft||keys.a||keys.A)m.x-=4;if(keys.ArrowRight||keys.d||keys.D)m.x+=4;m.x=Math.max(260,Math.min(680,m.x));m.tick++;if(m.tick%42===0)m.items.push({x:270+Math.random()*420,y:190,type:Math.random()<.72?'gem':'bug'});m.items.forEach(i=>i.y+=3);m.items=m.items.filter(i=>i.y<520);m.items.forEach(i=>{if(i.y>455&&i.y<490&&Math.abs(i.x-m.x)<25){if(i.type==='gem')m.score+=10;else m.lives--;i.y=600}})}
- m.items.forEach(i=>text(i.type==='gem'?'✦':'☠',i.x,i.y,22,i.type==='gem'?'#ffe49b':'#ff91b3'));
- text('▰',m.x,490,27,'#c9a3ff');
- if(m.lives<=0){m.paused=true;text('GAME OVER — PRESS E TO RETURN',300,550,15,'#ff9fc6')}else if(m.paused){text('PAUSED — PRESS E TO RESUME',320,550,15,'#ffd18b')}
-}
-$('playMini').onclick=()=>{mini={x:480,score:0,lives:3,tick:0,items:[],paused:false};showToast('SIDE QUEST STARTED! Press E to pause/return')};
-loop();
-})();
-</script>
-</body>
-</html>
+const projects={
+road:{color:'#c18aff',kicker:'LEVEL 01 · DATA ANALYSIS',title:'Road Accident Severity',desc:'Finding patterns, trends and insights hidden in road accident data.',points:['Data cleaning and preprocessing','Exploratory data analysis and visualisation','Investigating factors associated with accident severity'],stack:'Python · Pandas · NumPy · Matplotlib',url:'https://github.com/Vaishnavi-bele/Road-accident-severity'},
+breast:{color:'#ff55c8',kicker:'LEVEL 02 · MACHINE LEARNING',title:'BreastGuard',desc:'A machine learning project exploring breast tumor classification.',points:['Dataset exploration and preprocessing','Classification model experiments','Learning how models distinguish patterns in data'],stack:'Python · Pandas · Scikit-learn',url:'https://github.com/Vaishnavi-bele/BreastGuard'},
+drawing:{color:'#57eaff',kicker:'LEVEL 03 · COMPUTER VISION',title:'AI Virtual Drawing Board',desc:'Turning visual input and gestures into an interactive drawing experience.',points:['Computer vision based interaction','Gesture-driven drawing concept','Visual input translated into digital actions'],stack:'Python · Computer Vision',url:'https://github.com/Vaishnavi-bele/AI-virtual-Drawing-Board'},
+whisper:{color:'#ffc66e',kicker:'LEVEL 04 · PYTHON LAB',title:'DataWhisperer',desc:'A Python project for experimenting, exploring and turning ideas into practical work.',points:['Python-first project exploration','Building practical coding experiments','Learning by making and iterating'],stack:'Python',url:'https://github.com/Vaishnavi-bele/DataWhisperer'}
+};
+const modal=document.getElementById('modal'),content=document.getElementById('content'),win=document.getElementById('window');
+function show(p){win.style.setProperty('--accent',p.color);content.innerHTML=`<div class="kicker">${p.kicker}</div><h2>${p.title}</h2><p>${p.desc}</p><ul>${p.points.map(v=>`<li>${v}</li>`).join('')}</ul><p><b>TOOLS:</b> ${p.stack}</p><div class="actions"><a class="action primary" href="${p.url}" target="_blank" rel="noopener">OPEN GITHUB REPOSITORY ↗</a><button class="action" onclick="closeDialog()">BACK TO ROOM</button></div>`;modal.classList.add('show')}
+window.closeDialog=()=>modal.classList.remove('show');
+Object.entries(projects).forEach(([id,p])=>document.getElementById(id).onclick=()=>show(p));
+document.getElementById('github').onclick=()=>window.open('https://github.com/Vaishnavi-bele','_blank','noopener');
+document.getElementById('linkedin').onclick=()=>window.open('https://www.linkedin.com/in/vaishnavi-bele-019316277/','_blank','noopener');
+document.getElementById('terminal').onclick=()=>{win.style.setProperty('--accent','#c18aff');content.innerHTML=`<div class="kicker">~/vaishnavi.exe</div><h2>Developer Console</h2><p><b>whoami</b></p><p>Vaishnavi Bele · AI & Data Science · Python · Data Analysis · Machine Learning · Computer Vision</p><p><b>current_mission</b></p><p>Build · Learn · Research · Contribute</p><div class="actions"><a class="action primary" href="https://www.linkedin.com/in/vaishnavi-bele-019316277/" target="_blank" rel="noopener">CONNECT ON LINKEDIN ↗</a><button class="action" onclick="closeDialog()">CLOSE TERMINAL</button></div>`;modal.classList.add('show')};
+document.getElementById('close').onclick=closeDialog;modal.onclick=e=>{if(e.target===modal)closeDialog()};document.onkeydown=e=>{if(e.key==='Escape')closeDialog()};
+</script></body></html>
