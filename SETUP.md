@@ -50,3 +50,8 @@ The README displays the Pac-Man animation inline on GitHub. `index.html` remains
 The README tech stack is based on the technologies named in the public project READMEs: Python, Pandas, NumPy, Matplotlib, Seaborn, SciPy, Scikit-learn, OpenCV, MediaPipe, FastAPI, Streamlit, Plotly, SQLite, HTML, CSS and JavaScript.
 
 The profile snapshot currently shows 10 public repositories, 4 stars, 1 follower and 1 following. These badges are a snapshot and should be refreshed when the profile counts change. The GitHub Stats and Top Languages cards are live external cards.
+
+
+## README content choices
+
+The profile README intentionally omits the separate "Connect" section and excludes frontend technologies. The toolkit is limited to AI/ML, data analysis, computer vision and NLP tools/methods represented in the listed projects.

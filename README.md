@@ -30,21 +30,19 @@
 | 🧾 NLP · Classification | [Fake Job Posting Detector](https://github.com/Vaishnavi-bele/Fake-Job-Posting-Detector) |
 | 🤖 End-to-End ML | [ML Project](https://github.com/Vaishnavi-bele/ML-project) |
 
-## 🛠️ Tech I Work With
+## 🧠 AI/ML & Data Science Toolkit
 
-<p>
-  <img src="https://skillicons.dev/icons?i=python,opencv,numpy,pandas,sklearn,fastapi,html,css,js,git,github,vscode&theme=dark" alt="Python, OpenCV, NumPy, Pandas, Scikit-learn, FastAPI, HTML, CSS, JavaScript, Git, GitHub and VS Code" />
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,opencv&theme=dark" alt="Python and OpenCV" />
 </p>
 
-**Data Analysis:** Pandas · NumPy · Matplotlib · Seaborn · SciPy · Jupyter Notebook
+**Data Analysis:** NumPy · Pandas · Matplotlib · Seaborn · SciPy · Jupyter Notebook
 
-**Machine Learning:** Scikit-learn · Logistic Regression · Random Forest · SVM · Extra Trees · TF-IDF · Isolation Forest
+**Machine Learning:** Scikit-learn · Logistic Regression · Random Forest · Support Vector Machine · Extra Trees · Isolation Forest
 
-**Computer Vision:** OpenCV · MediaPipe · NumPy
+**Computer Vision:** OpenCV · MediaPipe
 
-**Apps & APIs:** FastAPI · Streamlit · HTML · CSS · JavaScript
-
-**Data & Visualization:** SQLite · Plotly
+**Natural Language Processing:** TF-IDF · Text Classification
 
 ## 📊 GitHub Stats
 
@@ -64,11 +62,6 @@
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Vaishnavi-bele/Vaishnavi-bele/output/pacman-contribution-graph.svg">
   <img alt="Pac-Man moving across Vaishnavi's GitHub contribution graph" src="https://raw.githubusercontent.com/Vaishnavi-bele/Vaishnavi-bele/output/pacman-contribution-graph.svg" width="100%">
 </picture>
-
-## 🤝 Connect
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/vaishnavi-bele-019316277/)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github)](https://github.com/Vaishnavi-bele)
 
 <div align="center">
 
