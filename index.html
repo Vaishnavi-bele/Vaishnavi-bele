@@ -1,167 +1,417 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VAISHNAVI.EXE | Developer Mind Arcade</title>
-<style>
-:root{--pink:#ff55c8;--cyan:#55eaff;--violet:#c18aff;--gold:#ffc66e}
-*{box-sizing:border-box}
-body{margin:0;background:#090612;color:#f8eaff;font:15px/1.5 ui-monospace,Consolas,monospace}
-main{width:min(1100px,100%);margin:auto;padding:16px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.brand{font-weight:900;letter-spacing:.12em;color:#ffdafa}.brand small{display:block;font-size:10px;letter-spacing:.18em;color:#b99bc9}
-nav{display:flex;gap:8px;flex-wrap:wrap}nav a{padding:7px 11px;color:#ffeaff;text-decoration:none;background:#211333;border:1px solid #704d91}
-nav a:hover{border-color:var(--pink);color:var(--pink)}
-.scene{position:relative;width:100%;max-width:872px;margin:auto;overflow:hidden;border:1px solid #8e50ba;box-shadow:0 0 28px #a23eff44;background:#130d20}
-.scene img{display:block;width:100%;height:auto;image-rendering:pixelated}
-.hotspot{position:absolute;border:1px solid transparent;background:transparent;cursor:pointer;border-radius:5px;padding:0}
-.hotspot:hover,.hotspot:focus-visible{outline:1px solid #fff;box-shadow:0 0 12px 3px var(--glow);background:#fff1}
-.hotspot:focus-visible{outline-offset:2px}
-.hotspot:after{content:attr(data-tip);position:absolute;left:50%;bottom:-28px;transform:translateX(-50%);white-space:nowrap;padding:3px 7px;background:#170d27;border:1px solid var(--glow);color:#fff;font-size:10px;opacity:0;pointer-events:none;z-index:3}
-.hotspot:hover:after,.hotspot:focus-visible:after{opacity:1}
-/* Coordinates are percentages of the supplied 436 × 436 artwork. */
-#github{left:1%;top:7%;width:25%;height:29%;--glow:var(--pink)}
-#explore{left:44%;top:28%;width:34%;height:5.2%;--glow:var(--pink)}
-#skills{left:45%;top:33.5%;width:29%;height:4.5%;--glow:var(--cyan)}
-#game{left:45%;top:38%;width:35%;height:4.8%;--glow:var(--gold)}
-#connect{left:45%;top:42.5%;width:24%;height:4.5%;--glow:var(--cyan)}
-#about{left:45%;top:47%;width:27%;height:4.5%;--glow:var(--violet)}
-.hint{text-align:center;color:#bca9ca;font-size:12px;padding:10px}
-.hint b{color:#ffd2f4}
-footer{text-align:center;color:#927fa2;font-size:11px;padding:12px}
-.modal{display:none;position:fixed;inset:0;z-index:10;background:#05030be8;align-items:center;justify-content:center;padding:14px}
-.modal.show{display:flex}
-.window{position:relative;width:min(600px,100%);max-height:90vh;overflow:auto;padding:22px;background:linear-gradient(145deg,#29163d,#100a1b);border:2px solid var(--accent,var(--pink));box-shadow:0 0 35px #b34bdf66}
-.close{position:absolute;right:10px;top:10px;background:#211333;border:1px solid #76508e;color:white;padding:5px 9px;cursor:pointer}
-.kicker{color:var(--accent,var(--pink));font-size:11px;letter-spacing:.18em}
-.window h2{margin:7px 0 12px}.window p,.window li{color:#ddcde8;font-size:13px}
-.window ul{padding-left:19px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.action{display:inline-block;padding:9px 12px;border:1px solid var(--accent,var(--pink));background:#27143a;color:#fff;text-decoration:none;cursor:pointer;font:inherit}
-.action.primary{background:var(--accent,var(--pink));color:#160b20;font-weight:bold}
-.game-score{color:var(--gold);font-size:13px}
-.game-help{font-size:12px;color:#d8c9e3}
-.game-area{height:270px;position:relative;overflow:hidden;margin-top:12px;border:1px solid #76508e;background:linear-gradient(#10152b,#241239)}
-.basket{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);font-size:27px}
-.falling{position:absolute;top:-25px;font-size:22px}
-.controls{display:flex;gap:8px;margin-top:8px}
-.controls button{background:#27143a;color:#fff;border:1px solid #b56be0;padding:8px 15px;touch-action:none}
-@media(max-width:600px){main{padding:7px}.brand{font-size:13px}nav a{font-size:11px}.hint{font-size:10px}.window{padding:18px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0712">
+  <title>VAISHNAVI.EXE | Developer Arcade</title>
+  <style>
+    :root {
+      --bg: #0b0712;
+      --panel: #171024;
+      --panel-2: #211431;
+      --pink: #ff63d5;
+      --violet: #c18aff;
+      --cyan: #68e9ff;
+      --gold: #ffd17a;
+      --text: #f8efff;
+      --muted: #bcaacb;
+      --border: #704b8c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: radial-gradient(ellipse at 50% 0%, #28143c 0, var(--bg) 58%);
+      font: 15px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 28px)); margin: auto; padding: 22px 0 48px; }
+    .top {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px; margin-bottom: 16px;
+    }
+    .logo { color: #ffe1fb; font-weight: 900; letter-spacing: .1em; font-size: clamp(19px, 3vw, 28px); }
+    .logo small { display: block; color: #c6a6d8; font-size: 10px; font-weight: 500; letter-spacing: .22em; }
+    .links { display: flex; gap: 9px; flex-wrap: wrap; }
+    .links a, .btn {
+      border: 1px solid var(--border); background: var(--panel-2); color: white;
+      text-decoration: none; padding: 9px 13px; border-radius: 7px;
+      font: inherit; font-size: 12px; cursor: pointer;
+    }
+    .links a:hover, .btn:hover { border-color: var(--pink); box-shadow: 0 0 14px #ff63d544; }
+    .scene { overflow: hidden; border: 1px solid #8e5ab5; border-radius: 12px; background: #10091b; box-shadow: 0 0 34px #a33ee933; }
+    .scene img { display: block; width: 100%; height: auto; }
+    .hint { color: var(--muted); text-align: center; font-size: 11px; margin: 10px 0 28px; }
+    .section { margin: 30px 0; }
+    .heading {
+      display: flex; align-items: center; gap: 10px; margin: 0 0 14px;
+      color: #ffe2fb; font-size: 17px; letter-spacing: .08em;
+    }
+    .heading:after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, #a75bd4aa, transparent); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .card {
+      padding: 15px; border: 1px solid #59406d; border-radius: 9px;
+      background: linear-gradient(145deg, #1d142a, #100b19); transition: .2s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--pink); box-shadow: 0 7px 22px #d44ac522; }
+    .card h3 { margin: 0 0 5px; color: #ffe1fb; font-size: 14px; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+    .card a { color: var(--cyan); font-size: 11px; text-decoration: none; }
+    .card a:hover { text-decoration: underline; }
+    .game-shell {
+      border: 1px solid #8755a5; border-radius: 12px; padding: 17px;
+      background: linear-gradient(145deg, #1c1230, #0d0918); box-shadow: 0 0 22px #a64bd322;
+    }
+    .game-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .game-top p { color: var(--muted); font-size: 12px; margin: 4px 0 12px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 22px; margin: 10px 0; color: var(--gold); font-size: 12px; }
+    .stats b { color: white; }
+    .canvas-wrap {
+      width: 100%; max-width: 720px; margin: 10px auto 0;
+      border: 1px solid #74518c; border-radius: 8px; overflow: hidden;
+      background: #070b1a; box-shadow: inset 0 0 22px #000;
+    }
+    canvas { display: block; width: 100%; height: auto; touch-action: none; }
+    .game-controls { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .game-note { color: #a995b7; font-size: 10px; margin: 10px 0 0; text-align: center; }
+    .footer { color: #9d8aa9; text-align: center; font-size: 10px; margin-top: 32px; }
+    @media (max-width: 650px) {
+      .wrap { width: calc(100% - 16px); padding-top: 12px; }
+      .grid { grid-template-columns: 1fr; }
+      .game-shell { padding: 11px; }
+      .links a, .btn { padding: 8px 10px; }
+    }
+  </style>
 </head>
 <body>
-<main>
-<header>
-  <div class="brand">VAISHNAVI.EXE <small>THE DEVELOPER'S MIND ARCADE</small></div>
-  <nav>
-    <a href="https://github.com/Vaishnavi-bele" target="_blank" rel="noopener">GitHub ↗</a>
-    <a href="https://www.linkedin.com/in/vaishnavi-bele-019316277/" target="_blank" rel="noopener">LinkedIn ↗</a>
-  </nav>
-</header>
-<section class="scene" aria-label="Animated pixel-art developer room with interactive menu">
-  <img src="assets/vaishnavi-arcade.gif" alt="Animated pixel art of Vaishnavi coding in a neon purple room with a sleeping cat and arcade menu">
-  <button class="hotspot" id="github" data-tip="OPEN GITHUB PROFILE" aria-label="Open GitHub profile"></button>
-  <button class="hotspot" id="explore" data-tip="EXPLORE PROJECTS" aria-label="Explore projects"></button>
-  <button class="hotspot" id="skills" data-tip="VIEW SKILLS" aria-label="View skills"></button>
-  <button class="hotspot" id="game" data-tip="PLAY CONTRIBUTION GAME" aria-label="Play contribution mini game"></button>
-  <button class="hotspot" id="connect" data-tip="CONNECT" aria-label="Connect with Vaishnavi"></button>
-  <button class="hotspot" id="about" data-tip="ABOUT ME" aria-label="About Vaishnavi"></button>
-</section>
-<div class="hint"><b>CLICK</b> the glowing menu options on the main monitor to explore projects, skills, play the contribution game or connect.</div>
-<footer>BUILD · LEARN · RESEARCH · CONTRIBUTE &nbsp; | &nbsp; <a href="mailto:vaishnavibele693@gmail.com" style="color:#d7a6ff">SAY HELLO</a></footer>
-</main>
+  <main class="wrap">
+    <header class="top">
+      <div class="logo">VAISHNAVI.EXE<small>THE DEVELOPER'S MIND ARCADE</small></div>
+      <nav class="links" aria-label="Social links">
+        <a href="https://github.com/Vaishnavi-bele" target="_blank" rel="noopener">GITHUB ↗</a>
+        <a href="https://www.linkedin.com/in/vaishnavi-bele-019316277/" target="_blank" rel="noopener">LINKEDIN ↗</a>
+      </nav>
+    </header>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Arcade details">
-  <section class="window" id="window">
-    <button class="close" id="close" aria-label="Close dialog">ESC ✕</button>
-    <div id="content"></div>
-  </section>
-</div>
+    <section class="scene" aria-label="Animated pixel-art developer room">
+      <img src="assets/vaishnavi-arcade-animated.gif" alt="Vaishnavi coding in a neon pixel-art room with project panels and a cat">
+    </section>
+    <p class="hint">WELCOME TO MY LITTLE CORNER OF THE INTERNET · BUILD · LEARN · RESEARCH</p>
+
+    <section class="section" id="projects">
+      <h2 class="heading">▸ PROJECT WORLDS</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>01 · Road Accident Severity</h3>
+          <p>DATA ANALYSIS · Exploring accident patterns, trends and factors related to severity.</p>
+          <a href="https://github.com/Vaishnavi-bele/Road-accident-severity" target="_blank" rel="noopener">OPEN REPOSITORY ↗</a>
+        </article>
+        <article class="card">
+          <h3>02 · BreastGuard</h3>
+          <p>MACHINE LEARNING · A classification-focused project exploring data-driven prediction.</p>
+          <a href="https://github.com/Vaishnavi-bele/BreastGuard" target="_blank" rel="noopener">OPEN REPOSITORY ↗</a>
+        </article>
+        <article class="card">
+          <h3>03 · AI Virtual Drawing Board</h3>
+          <p>COMPUTER VISION · An interactive drawing experience using visual input and gestures.</p>
+          <a href="https://github.com/Vaishnavi-bele/AI-virtual-Drawing-Board" target="_blank" rel="noopener">OPEN REPOSITORY ↗</a>
+        </article>
+        <article class="card">
+          <h3>04 · DataWhisperer</h3>
+          <p>PYTHON · A project space for data exploration, experiments and practical coding.</p>
+          <a href="https://github.com/Vaishnavi-bele/DataWhisperer" target="_blank" rel="noopener">OPEN REPOSITORY ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="pacman">
+      <h2 class="heading">▸ PAC-MAN ARCADE</h2>
+      <div class="game-shell">
+        <div class="game-top">
+          <div>
+            <strong>PIXEL MAZE RUN</strong>
+            <p>Collect every dot, avoid the ghosts, and clear the maze.</p>
+          </div>
+          <button class="btn" id="startBtn">START GAME</button>
+        </div>
+        <div class="stats">
+          <span>SCORE: <b id="score">0</b></span>
+          <span>LIVES: <b id="lives">3</b></span>
+          <span>BEST: <b id="best">0</b></span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="game" width="560" height="620" aria-label="Pac-Man maze game"></canvas>
+        </div>
+        <div class="game-controls" aria-label="Touch controls">
+          <button class="btn" data-dir="up">▲</button>
+          <button class="btn" data-dir="left">◀</button>
+          <button class="btn" data-dir="down">▼</button>
+          <button class="btn" data-dir="right">▶</button>
+          <button class="btn" id="restartBtn">RESTART</button>
+        </div>
+        <p class="game-note">Keyboard: Arrow keys or WASD · Mobile: use the direction buttons · Eat the power dots to temporarily frighten ghosts.</p>
+        <p class="game-note" id="gameMessage" aria-live="polite">Press START GAME to enter the maze.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="heading">▸ CONNECT</h2>
+      <nav class="links">
+        <a href="https://www.linkedin.com/in/vaishnavi-bele-019316277/" target="_blank" rel="noopener">LINKEDIN ↗</a>
+        <a href="https://github.com/Vaishnavi-bele" target="_blank" rel="noopener">GITHUB ↗</a>
+      </nav>
+    </section>
+    <footer class="footer">BUILD · LEARN · RESEARCH · CONTRIBUTE ✦</footer>
+  </main>
 
 <script>
-const modal=document.getElementById('modal');
-const content=document.getElementById('content');
-const win=document.getElementById('window');
-let gameTimer=null, gameKeyDown=null, gameKeyUp=null, held={};
+(() => {
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const scoreEl = document.getElementById('score');
+  const livesEl = document.getElementById('lives');
+  const bestEl = document.getElementById('best');
+  const messageEl = document.getElementById('gameMessage');
+  const startBtn = document.getElementById('startBtn');
+  const restartBtn = document.getElementById('restartBtn');
 
-const projects=[
- {name:'Road Accident Severity',area:'DATA ANALYSIS',color:'#c18aff',desc:'Exploring road accident data to uncover patterns, trends and factors associated with accident severity.',stack:'Python · Pandas · NumPy · Matplotlib',url:'https://github.com/Vaishnavi-bele/Road-accident-severity'},
- {name:'BreastGuard',area:'MACHINE LEARNING',color:'#ff55c8',desc:'A machine learning project focused on exploring data and building classification models.',stack:'Python · Pandas · Scikit-learn',url:'https://github.com/Vaishnavi-bele/BreastGuard'},
- {name:'AI Virtual Drawing Board',area:'COMPUTER VISION',color:'#55eaff',desc:'An interactive computer-vision project that turns visual input and gestures into a digital drawing experience.',stack:'Python · OpenCV · Computer Vision',url:'https://github.com/Vaishnavi-bele/AI-virtual-Drawing-Board'},
- {name:'DataWhisperer',area:'PYTHON PROJECTS',color:'#ffc66e',desc:'A Python project space for data exploration, experiments and turning ideas into practical code.',stack:'Python',url:'https://github.com/Vaishnavi-bele/DataWhisperer'}
-];
+  // 20 columns x 22 rows. # = wall, . = dot, o = power pellet, space = empty.
+  const MAP = [
+    "####################",
+    "#o....#......#....o#",
+    "#.##..#.####.#..##.#",
+    "#......#....#......#",
+    "###.##.#.##.#.##.###",
+    "#...##........##...#",
+    "#.####.##..##.####.#",
+    "#......#....#......#",
+    "#.##.#.#.##.#.#.##.#",
+    "#....#...  ...#....#",
+    "####.#.##  ##.#.####",
+    "     .#      #.     ",
+    "####.#.######.#.####",
+    "#....#........#....#",
+    "#.##.#.######.#.##.#",
+    "#......#....#......#",
+    "###.##.#.##.#.##.###",
+    "#o...#...##...#...o#",
+    "#.##...#....#...##.#",
+    "#......#....#......#",
+    "#.########..########",
+    "####################"
+  ];
 
-function show(title,kicker,body,color='#ff55c8'){
- stopGame();win.style.setProperty('--accent',color);
- content.innerHTML=`<div class="kicker">${kicker}</div><h2>${title}</h2>${body}`;
- modal.classList.add('show');
-}
-function closeModal(){stopGame();modal.classList.remove('show')}
-function showProjects(){
- const rows=projects.map((p,i)=>`<li><b>${p.name}</b> — ${p.area}<br>${p.desc}<br><small>${p.stack}</small><br><a class="action" href="${p.url}" target="_blank" rel="noopener">OPEN REPOSITORY ↗</a></li>`).join('<br>');
- show('Project Worlds','FOUR PROJECTS · FOUR LEARNING PATHS',`<ol>${rows}</ol><div class="actions"><button class="action" onclick="closeModal()">BACK TO ROOM</button></div>`);
-}
-function showSkills(){
- show('Skills & Tools','CURRENT TOOLKIT',`<ul><li><b>Programming:</b> Python</li><li><b>Data:</b> NumPy, Pandas, data cleaning and visualisation</li><li><b>Machine Learning:</b> classification, model evaluation, scikit-learn</li><li><b>Computer Vision:</b> OpenCV and image-based interaction</li><li><b>Tools:</b> Jupyter Notebook, Git and GitHub</li></ul><p>Always learning, experimenting and improving through projects.</p>`);
-}
-function showConnect(){
- show('Let's Connect','OPEN NETWORK',`<p>Have an idea, opportunity or project to discuss? Find me here.</p><div class="actions"><a class="action primary" href="https://www.linkedin.com/in/vaishnavi-bele-019316277/" target="_blank" rel="noopener">LINKEDIN ↗</a><a class="action" href="https://github.com/Vaishnavi-bele" target="_blank" rel="noopener">GITHUB ↗</a><a class="action" href="mailto:vaishnavibele693@gmail.com">EMAIL ↗</a></div>`);
-}
-function showAbout(){
- show('Hi, I am Vaishnavi!','PLAYER PROFILE',`<p>An enthusiastic learner exploring data analysis, machine learning and computer vision by building practical projects.</p><p><b>My mission:</b> Build · Learn · Research · Contribute.</p><div class="actions"><a class="action primary" href="https://www.linkedin.com/in/vaishnavi-bele-019316277/" target="_blank" rel="noopener">CONNECT ↗</a><button class="action" onclick="closeModal()">BACK TO ROOM</button></div>`);
-}
-function stopGame(){
- if(gameTimer){clearInterval(gameTimer);gameTimer=null}
- if(gameKeyDown)document.removeEventListener('keydown',gameKeyDown);
- if(gameKeyUp)document.removeEventListener('keyup',gameKeyUp);
- gameKeyDown=gameKeyUp=null;held={};
-}
-function startGame(){
- stopGame();
- show('Contribution Catcher','SIDE QUEST · ARCADE GAME',`
- <p class="game-help">Catch contribution stars ✦ to score points. Avoid bugs ☠ or lose a life. Use ← → or A/D. On mobile, hold the on-screen buttons.</p>
- <div class="game-score">SCORE: <span id="score">0</span> &nbsp; · &nbsp; LIVES: <span id="lives">3</span></div>
- <div class="game-area" id="gameArea"><div class="basket" id="basket">🧺</div></div>
- <div class="controls"><button id="left">◀ LEFT</button><button id="right">RIGHT ▶</button></div>
- <div class="actions"><button class="action" id="restart">RESTART</button><button class="action" id="back">BACK TO ROOM</button></div>`, '#ffc66e');
- let score=0,lives=3,x=50,tick=0,items=[],ended=false;
- const area=document.getElementById('gameArea'),basket=document.getElementById('basket');
- const update=()=>basket.style.left=x+'%';
- gameKeyDown=e=>{if(['ArrowLeft','ArrowRight','a','A','d','D'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')held.left=true;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')held.right=true};
- gameKeyUp=e=>{if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')held.left=false;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')held.right=false};
- document.addEventListener('keydown',gameKeyDown);document.addEventListener('keyup',gameKeyUp);
- function bindHold(id,dir){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();held[dir]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>held[dir]=false))}
- bindHold('left','left');bindHold('right','right');
- document.getElementById('restart').onclick=startGame;
- document.getElementById('back').onclick=()=>{stopGame();closeModal()};
- gameTimer=setInterval(()=>{
-   if(!document.getElementById('gameArea')){stopGame();return}
-   if(ended)return;
-   if(held.left)x=Math.max(5,x-2.6);if(held.right)x=Math.min(95,x+2.6);update();tick++;
-   if(tick%15===0){const el=document.createElement('span');const kind=Math.random()<.76?'star':'bug';el.className='falling';el.textContent=kind==='star'?'✦':'☠';el.style.left=(4+Math.random()*90)+'%';area.appendChild(el);items.push({el,y:-24,kind})}
-   for(let i=items.length-1;i>=0;i--){
-     const it=items[i];it.y+=2.5;it.el.style.top=it.y+'px';
-     const ix=parseFloat(it.el.style.left);
-     if(it.y>205&&it.y<245&&Math.abs(ix-x)<10){
-       if(it.kind==='star')score+=10;else lives--;
-       it.el.remove();items.splice(i,1);
-       document.getElementById('score').textContent=score;
-       document.getElementById('lives').textContent=lives;
-     }else if(it.y>275){it.el.remove();items.splice(i,1)}
-   }
-   if(lives<=0){ended=true;area.innerHTML=`<div style="text-align:center;padding-top:95px;color:#ff9fc6;font-weight:bold">GAME OVER<br>FINAL SCORE: ${score}</div>`}
- },70);
-}
-document.getElementById('github').onclick=()=>window.open('https://github.com/Vaishnavi-bele','_blank','noopener');
-document.getElementById('explore').onclick=showProjects;
-document.getElementById('skills').onclick=showSkills;
-document.getElementById('game').onclick=startGame;
-document.getElementById('connect').onclick=showConnect;
-document.getElementById('about').onclick=showAbout;
-document.getElementById('close').onclick=closeModal;
-modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+  const TILE = 28, COLS = 20, ROWS = 22;
+  const DIRS = {
+    left: {x:-1,y:0}, right:{x:1,y:0}, up:{x:0,y:-1}, down:{x:0,y:1}
+  };
+  const opposite = {left:'right',right:'left',up:'down',down:'up'};
+  let grid, pac, ghosts, score, lives, best = 0, running = false, won = false;
+  let frightenedUntil = 0, lastTick = 0, animation = 0, raf = null;
+
+  bestEl.textContent = best;
+
+  function resetGame() {
+    grid = MAP.map(row => row.split(''));
+    pac = {x:1,y:1,dir:'left',next:'left',mouth:0};
+    ghosts = [
+      {x:9,y:10,dir:'left',color:'#ff5c9a',home:{x:9,y:10}},
+      {x:10,y:10,dir:'right',color:'#59e7ff',home:{x:10,y:10}},
+      {x:9,y:11,dir:'up',color:'#ffb45f',home:{x:9,y:11}}
+    ];
+    // Clear the ghost pen and Pac-Man start cell.
+    [[9,10],[10,10],[9,11],[1,1]].forEach(([x,y]) => { if(grid[y] && grid[y][x] !== '#') grid[y][x] = ' '; });
+    score = 0; lives = 3; frightenedUntil = 0; won = false;
+    updateStats();
+    draw();
+  }
+
+  function updateStats() {
+    scoreEl.textContent = score;
+    livesEl.textContent = lives;
+    bestEl.textContent = best;
+  }
+
+  function isWall(x,y) {
+    return y < 0 || y >= ROWS || x < 0 || x >= COLS || MAP[y][x] === '#';
+  }
+
+  function canMove(x,y,dir) {
+    const d = DIRS[dir];
+    return !isWall(x+d.x,y+d.y);
+  }
+
+  function moveEntity(entity, dir) {
+    const d = DIRS[dir];
+    const nx = entity.x + d.x, ny = entity.y + d.y;
+    if (!isWall(nx,ny)) { entity.x = nx; entity.y = ny; return true; }
+    return false;
+  }
+
+  function eatCell() {
+    const cell = grid[pac.y][pac.x];
+    if (cell === '.') { score += 10; grid[pac.y][pac.x] = ' '; }
+    if (cell === 'o') { score += 50; grid[pac.y][pac.x] = ' '; frightenedUntil = performance.now() + 6500; }
+    updateStats();
+    let remaining = 0;
+    for (const row of grid) for (const c of row) if (c === '.' || c === 'o') remaining++;
+    if (remaining === 0) {
+      running = false; won = true; best = Math.max(best,score); updateStats();
+      messageEl.textContent = 'MAZE CLEARED! Final score: ' + score + '. Press RESTART to play again.';
+    }
+  }
+
+  function resetPositions() {
+    pac.x=1; pac.y=1; pac.dir='left'; pac.next='left';
+    ghosts.forEach(g => { g.x=g.home.x; g.y=g.home.y; g.dir='left'; });
+  }
+
+  function hitGhost() {
+    const now = performance.now();
+    for (const g of ghosts) {
+      if (g.x === pac.x && g.y === pac.y) {
+        if (now < frightenedUntil) {
+          score += 200; g.x=g.home.x; g.y=g.home.y; updateStats();
+        } else {
+          lives--; updateStats();
+          if (lives <= 0) {
+            running = false; best = Math.max(best,score); updateStats();
+            messageEl.textContent = 'GAME OVER · Score: ' + score + '. Press RESTART to try again.';
+          } else {
+            resetPositions();
+            messageEl.textContent = 'Careful! You lost a life. Keep going!';
+          }
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function ghostStep(g) {
+    const options = Object.keys(DIRS).filter(dir => canMove(g.x,g.y,dir) && dir !== opposite[g.dir]);
+    const valid = options.length ? options : Object.keys(DIRS).filter(dir => canMove(g.x,g.y,dir));
+    if (!valid.length) return;
+    // Mostly chase Pac-Man, sometimes choose a random turn to keep the maze playful.
+    valid.sort((a,b) => {
+      const da=DIRS[a], db=DIRS[b];
+      const distA=Math.abs(g.x+da.x-pac.x)+Math.abs(g.y+da.y-pac.y);
+      const distB=Math.abs(g.x+db.x-pac.x)+Math.abs(g.y+db.y-pac.y);
+      return (performance.now()<frightenedUntil ? distB-distA : distA-distB);
+    });
+    const choice = Math.random() < .22 ? valid[Math.floor(Math.random()*valid.length)] : valid[0];
+    g.dir = choice;
+    moveEntity(g,g.dir);
+  }
+
+  function step() {
+    if (!running) return;
+    if (canMove(pac.x,pac.y,pac.next)) pac.dir=pac.next;
+    moveEntity(pac,pac.dir);
+    eatCell();
+    if (!running) return;
+    ghosts.forEach(ghostStep);
+    if (hitGhost()) return;
+    draw();
+  }
+
+  function drawPacman(cx,cy) {
+    const d=DIRS[pac.dir], angle=Math.atan2(d.y,d.x);
+    const mouthOpen=(Math.sin(animation/90)+1)*0.22;
+    ctx.fillStyle='#ffe14d';
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,TILE*.42,angle+mouthOpen,angle+Math.PI*2-mouthOpen);
+    ctx.closePath();ctx.fill();
+  }
+
+  function drawGhost(g,now) {
+    const cx=g.x*TILE+TILE/2, cy=g.y*TILE+TILE/2;
+    const scared=now<frightenedUntil;
+    const color=scared?'#4267d5':g.color;
+    ctx.fillStyle=color;
+    ctx.beginPath();
+    ctx.arc(cx,cy,TILE*.39,Math.PI,0);
+    ctx.lineTo(cx+TILE*.39,cy+TILE*.34);
+    ctx.lineTo(cx+TILE*.18,cy+TILE*.23);
+    ctx.lineTo(cx,cy+TILE*.36);
+    ctx.lineTo(cx-TILE*.18,cy+TILE*.23);
+    ctx.lineTo(cx-TILE*.39,cy+TILE*.34);
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle='white';
+    ctx.beginPath();ctx.arc(cx-5,cy-2,4,0,Math.PI*2);ctx.arc(cx+5,cy-2,4,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#211431';
+    ctx.beginPath();ctx.arc(cx-4,cy-2,1.8,0,Math.PI*2);ctx.arc(cx+6,cy-2,1.8,0,Math.PI*2);ctx.fill();
+  }
+
+  function draw() {
+    animation += 16;
+    const now=performance.now();
+    ctx.fillStyle='#070b1a';ctx.fillRect(0,0,canvas.width,canvas.height);
+    // Maze walls and dots.
+    for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++) {
+      const cell=MAP[y][x], px=x*TILE, py=y*TILE;
+      if(cell==='#') {
+        ctx.fillStyle='#151d55';ctx.fillRect(px+1,py+1,TILE-2,TILE-2);
+        ctx.strokeStyle='#5865d9';ctx.lineWidth=1.4;ctx.strokeRect(px+3,py+3,TILE-6,TILE-6);
+      } else {
+        const item=grid[y][x];
+        if(item==='.') {
+          ctx.fillStyle='#ffe7a3';ctx.beginPath();ctx.arc(px+TILE/2,py+TILE/2,2.3,0,Math.PI*2);ctx.fill();
+        } else if(item==='o') {
+          const pulse=3.8+Math.sin(animation/100)*1.1;
+          ctx.fillStyle='#ff7cdb';ctx.shadowColor='#ff7cdb';ctx.shadowBlur=12;
+          ctx.beginPath();ctx.arc(px+TILE/2,py+TILE/2,pulse,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+        }
+      }
+    }
+    // Small title strip.
+    ctx.fillStyle='#c9a6ff';ctx.font='bold 12px monospace';ctx.fillText('VAISHNAVI.EXE  //  PIXEL MAZE',12,canvas.height-8);
+    ghosts.forEach(g=>drawGhost(g,now));
+    drawPacman(pac.x*TILE+TILE/2,pac.y*TILE+TILE/2);
+    if(!running) {
+      ctx.fillStyle='#07091ad9';ctx.fillRect(70,270,420,78);
+      ctx.strokeStyle='#c18aff';ctx.strokeRect(70,270,420,78);
+      ctx.fillStyle='#fff0ff';ctx.textAlign='center';ctx.font='bold 17px monospace';
+      ctx.fillText(won?'MAZE CLEARED!':'READY PLAYER ONE?',280,301);
+      ctx.font='12px monospace';ctx.fillStyle='#cdb8e5';
+      ctx.fillText(won?'Press RESTART to play again':'Press START GAME to begin',280,326);
+      ctx.textAlign='left';
+    }
+  }
+
+  function start() {
+    if (running) return;
+    if (won || lives<=0) resetGame();
+    running=true; messageEl.textContent='Game on! Collect dots and avoid the ghosts.';
+    if (raf) cancelAnimationFrame(raf);
+    let last=0, accumulator=0;
+    const loop=(t)=>{
+      if(!running) return;
+      if(!last) last=t;
+      accumulator += Math.min(50,t-last); last=t;
+      if(accumulator>155){step();accumulator=0;}
+      draw();
+      raf=requestAnimationFrame(loop);
+    };
+    raf=requestAnimationFrame(loop);
+  }
+
+  function setDirection(dir){pac.next=dir;if(!running)start();}
+  document.addEventListener('keydown',e=>{
+    const key=e.key.toLowerCase();
+    const map={arrowleft:'left',a:'left',arrowright:'right',d:'right',arrowup:'up',w:'up',arrowdown:'down',s:'down'};
+    if(map[key]){e.preventDefault();setDirection(map[key]);}
+  });
+  document.querySelectorAll('[data-dir]').forEach(btn=>{
+    btn.addEventListener('click',()=>setDirection(btn.dataset.dir));
+  });
+  startBtn.addEventListener('click',start);
+  restartBtn.addEventListener('click',()=>{if(raf)cancelAnimationFrame(raf);running=false;resetGame();start();});
+  resetGame();
+  draw();
+})();
 </script>
 </body>
 </html>
