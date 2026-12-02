@@ -1,26 +1,41 @@
-# VAISHNAVI.EXE — GitHub Portfolio Arcade
+# Vaishnavi's GitHub Profile — Pac-Man Contribution Animation
 
-## Files
-- `index.html` — responsive portfolio website with a playable Pac-Man maze.
-- `README.md` — GitHub profile README.
-- `assets/vaishnavi-arcade-animated.gif` — animated pixel-art header.
-- `SETUP.md` — publishing instructions.
+## Files to keep in the profile repository
 
-## Animation
-The supplied pixel-art scene is animated with:
-- Gentle character head movement and typing/keyboard glints.
-- Scrolling code highlights on the main monitor.
-- Cat breathing movement and a swishing tail.
-- Pulsing neon lights and blinking terminal cursor.
-- Rising coffee steam and ambient pixel sparkles.
+```text
+Vaishnavi-bele/
+├── README.md
+├── index.html
+├── SETUP.md
+├── assets/
+│   └── vaishnavi-arcade-animated.gif
+└── .github/
+    └── workflows/
+        └── pacman.yml
+```
 
-## Run locally
-Open `index.html` in a browser. Keep the `assets` folder beside it.
+## What the Pac-Man section does
 
-## Publish
-1. Copy `README.md`, `index.html`, and `assets/` into the `Vaishnavi-bele` profile repository.
-2. Commit and push to `main`.
-3. In repository Settings → Pages, choose **Deploy from a branch**, select `main`, and choose `/ (root)`.
-4. Visit `https://vaishnavi-bele.github.io/Vaishnavi-bele/`.
+The profile README embeds an animated SVG of Pac-Man moving across your GitHub contribution calendar. It is an animation, not a playable game. GitHub Actions generates the SVG from your contribution data and publishes it to the `output` branch.
 
-Pac-Man runs locally in the browser using HTML Canvas and JavaScript. No backend, API key, external library, or Actions workflow is needed.
+## One-time GitHub setup
+
+1. Upload the updated `README.md` and the `.github/workflows/pacman.yml` file to the `main` branch.
+2. Open the repository's **Settings → Actions → General**.
+3. Under **Workflow permissions**, select **Read and write permissions**, then save.
+4. Open the **Actions** tab.
+5. Select **Generate Pac-Man Contribution Graph** and click **Run workflow**.
+6. Wait for the workflow to finish successfully. It creates/updates the `output` branch with the Pac-Man SVG.
+7. Refresh your GitHub profile README.
+
+The workflow also runs daily and after pushes to `main`.
+
+## Push from VS Code
+
+```bash
+git add README.md .github/workflows/pacman.yml
+git commit -m "Add animated Pac-Man contribution graph"
+git push origin main
+```
+
+The existing `index.html` portfolio and animated room GIF are retained. The contribution animation appears directly in the GitHub profile README.

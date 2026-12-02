@@ -3,6 +3,7 @@
 <img src="assets/vaishnavi-arcade-animated.gif" width="100%" alt="Vaishnavi's animated pixel-art developer room" />
 
 # VAISHNAVI BELE
+
 **The Developer's Mind Arcade**
 
 [GitHub](https://github.com/Vaishnavi-bele) · [LinkedIn](https://www.linkedin.com/in/vaishnavi-bele-019316277/)
@@ -11,7 +12,7 @@
 
 ---
 
-### 🧩 Project Worlds
+## 🧩 Project Worlds
 
 | Focus | Project |
 |---|---|
@@ -20,12 +21,20 @@
 | 👁️ Computer Vision | [AI Virtual Drawing Board](https://github.com/Vaishnavi-bele/AI-virtual-Drawing-Board) |
 | 🐍 Python | [DataWhisperer](https://github.com/Vaishnavi-bele/DataWhisperer) |
 
-### 👾 Pac-Man Arcade
+---
 
-Play the Pac-Man maze game on the [interactive portfolio website](https://vaishnavi-bele.github.io/Vaishnavi-bele/).
+## 👾 Pac-Man Contribution Arcade
 
-**Controls:** Arrow keys / WASD, or the on-screen direction buttons. Collect dots, use power pellets and avoid ghosts.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Vaishnavi-bele/Vaishnavi-bele/output/pacman-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Vaishnavi-bele/Vaishnavi-bele/output/pacman-contribution-graph.svg">
+  <img alt="Pac-Man eating my GitHub contribution graph" src="https://raw.githubusercontent.com/Vaishnavi-bele/Vaishnavi-bele/output/pacman-contribution-graph.svg" width="100%">
+</picture>
 
 ---
 
+<div align="center">
+
 *Build · Learn · Research · Contribute ✨*
+
+</div>
